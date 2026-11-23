@@ -22,11 +22,14 @@ class LlmHttpContractTest < ActiveSupport::TestCase
     request = stub_request(:post, "https://api.anthropic.com/v1/messages")
       .with do |req|
         body = JSON.parse(req.body)
-        body.fetch("tools").first.fetch("input_schema").fetch("properties").key?("paints") &&
+        body.fetch("model") == "claude-haiku-5-5" &&
+          !body.key?("temperature") &&
+          body.dig("output_config", "effort") == "low" &&
+          body.fetch("tools").first.fetch("input_schema").fetch("properties").key?("paints") &&
           body.fetch("messages").first.fetch("content").any? { |part| part["type"] == "image" }
       end
       .to_return(status: 200, headers: {"Content-Type" => "application/json"}, body: {
-        id: "msg_test", type: "message", role: "assistant", model: "claude-haiku-4-5",
+        id: "msg_test", type: "message", role: "assistant", model: "claude-haiku-5-5",
         content: [{type: "tool_use", id: "tool_test", name: PaintPhotoAnalyzer::PaintIdentifier.new.name,
                    input: {paints: paints}}],
         stop_reason: "tool_use", usage: {input_tokens: 10, output_tokens: 10}
@@ -45,12 +48,13 @@ class LlmHttpContractTest < ActiveSupport::TestCase
     api.stubs(:fetch).raises(StandardError, "Transcript unavailable")
     YoutubeRb::Transcript::YouTubeTranscriptApi.stubs(:new).returns(api)
     paints = [{brand: "Vallejo", name: "White", code: "70.951"}]
-    request = stub_request(:post, %r{https://generativelanguage.googleapis.com/.*/models/gemini-2\.5-flash:generateContent})
+    request = stub_request(:post, %r{https://generativelanguage.googleapis.com/.*/models/gemini-3\.8-flash:generateContent})
       .with do |req|
         body = JSON.parse(req.body)
         parts = body.fetch("contents").last.fetch("parts")
         parts.any? { |part| part.dig("fileData", "fileUri") == video.youtube_url } &&
-          body.dig("generationConfig", "mediaResolution") == "MEDIA_RESOLUTION_LOW"
+          body.dig("generationConfig", "mediaResolution") == "MEDIA_RESOLUTION_LOW" &&
+          !body.fetch("generationConfig").key?("temperature")
       end
       .to_return(status: 200, headers: {"Content-Type" => "application/json"}, body: {
         candidates: [{content: {role: "model", parts: [{text: {paints: paints}.to_json}]}, finishReason: "STOP"}],

@@ -30,8 +30,9 @@ class PaintPhotoAnalyzer
     tempfile = write_photo_to_tempfile
     tool = PaintIdentifier.new
 
+    # Haiku 5.5 rejects non-default sampling params; low effort is enough for one photo.
     chat = RubyLLM.chat
-      .with_temperature(0.3)
+      .with_thinking(effort: :low)
       .with_instructions(system_prompt)
       .with_tools(tool)
 

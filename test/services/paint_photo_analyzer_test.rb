@@ -36,7 +36,7 @@ class PaintPhotoAnalyzerTest < ActiveSupport::TestCase
     PaintPhotoAnalyzer::PaintIdentifier.stubs(:new).returns(mock_tool)
 
     fake_chat = stub("chat")
-    fake_chat.stubs(:with_temperature).returns(fake_chat)
+    fake_chat.stubs(:with_thinking).returns(fake_chat)
     fake_chat.stubs(:with_instructions).returns(fake_chat)
     fake_chat.stubs(:with_tools).returns(fake_chat)
     fake_chat.stubs(:generate)
@@ -60,7 +60,7 @@ class PaintPhotoAnalyzerTest < ActiveSupport::TestCase
     PaintPhotoAnalyzer::PaintIdentifier.stubs(:new).returns(mock_tool)
 
     fake_chat = stub("chat")
-    fake_chat.stubs(:with_temperature).returns(fake_chat)
+    fake_chat.stubs(:with_thinking).returns(fake_chat)
     fake_chat.stubs(:with_instructions).returns(fake_chat)
     fake_chat.stubs(:with_tools).returns(fake_chat)
     fake_chat.stubs(:generate)
@@ -77,7 +77,7 @@ class PaintPhotoAnalyzerTest < ActiveSupport::TestCase
     analyzer = PaintPhotoAnalyzer.new(@mock_photo)
 
     fake_chat = stub("chat")
-    fake_chat.stubs(:with_temperature).returns(fake_chat)
+    fake_chat.stubs(:with_thinking).returns(fake_chat)
     fake_chat.stubs(:with_instructions).returns(fake_chat)
     fake_chat.stubs(:with_tools).returns(fake_chat)
     fake_chat.stubs(:generate)

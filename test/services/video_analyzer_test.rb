@@ -16,7 +16,6 @@ class VideoAnalyzerTest < ActiveSupport::TestCase
     @mock_response.stubs(:parsed).returns({"paints" => @paint_data})
 
     @mock_chat = mock("chat")
-    @mock_chat.stubs(:with_temperature).returns(@mock_chat)
     @mock_chat.stubs(:with_instructions).returns(@mock_chat)
     @mock_chat.stubs(:with_schema).returns(@mock_chat)
     @mock_chat.stubs(:with_provider_options).returns(@mock_chat)

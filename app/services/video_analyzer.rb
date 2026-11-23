@@ -1,6 +1,9 @@
 class VideoAnalyzer
   class AnalysisError < StandardError; end
 
+  # Gemini 3.x is tuned for its default temperature; lowering it can cause looping.
+  MODEL = "gemini-3.8-flash"
+
   class PaintListSchema < Schematist::Schema
     description "List of miniature paints identified from a YouTube video"
 
@@ -52,8 +55,7 @@ class VideoAnalyzer
   end
 
   def analyze_transcript(transcript)
-    chat = RubyLLM.chat(model: "gemini-2.5-flash")
-      .with_temperature(0.3)
+    chat = RubyLLM.chat(model: MODEL)
       .with_instructions(transcript_system_prompt)
       .with_schema(PaintListSchema)
 
@@ -63,8 +65,7 @@ class VideoAnalyzer
   def analyze_video
     Rails.logger.info("[VideoAnalyzer] Using low-res video analysis for video #{@video.youtube_video_id}")
 
-    chat = RubyLLM.chat(model: "gemini-2.5-flash")
-      .with_temperature(0.3)
+    chat = RubyLLM.chat(model: MODEL)
       .with_instructions(video_system_prompt)
       .with_schema(PaintListSchema)
       .with_provider_options(generationConfig: {mediaResolution: "MEDIA_RESOLUTION_LOW"})
