@@ -140,7 +140,7 @@
                   <div class="relative group cursor-pointer"
                        data-action="click->cover-picker#pick"
                        data-id="<%= attachment.id %>">
-                    <%= image_tag attachment.variant(resize_to_fill: [120,120]),
+                    <%= image_tag optimized_variant(attachment, :thumb),
                         class: "w-full aspect-square object-cover rounded-lg shadow-sm group-hover:shadow-md transition-all duration-200 #{attachment.id == @project.cover_photo&.id ? 'ring-2 ring-primary' : ''}" %>
 
                     <% if attachment.id == @project.cover_photo&.id %>

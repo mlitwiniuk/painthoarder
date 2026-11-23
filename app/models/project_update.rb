@@ -28,6 +28,7 @@ class ProjectUpdate < ApplicationRecord
   belongs_to :primary_photo, class_name: "ActiveStorage::Attachment", optional: true
 
   has_many_attached :photos
+  strip_image_metadata :photos
   has_many :paint_usages, dependent: :destroy
   has_many :user_paints, through: :paint_usages
 

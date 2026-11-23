@@ -78,7 +78,22 @@ class PaintPhotoAnalyzer
     end
 
     tempfile.flush
-    tempfile
+    strip_metadata(tempfile)
+  end
+
+  # Don't send GPS/camera/owner metadata to the LLM provider.
+  def strip_metadata(tempfile)
+    tempfile.rewind
+    content_type = Marcel::MimeType.for(tempfile)
+    tempfile.rewind
+    return tempfile unless ImageMetadataStripper.supports?(content_type)
+
+    stripped = ImageMetadataStripper.call(tempfile, content_type)
+    tempfile.close!
+    stripped
+  rescue ImageMetadataStripper::Error => e
+    tempfile&.close!
+    raise AnalysisError, e.message
   end
 
   def content_type_to_extension

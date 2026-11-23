@@ -31,6 +31,7 @@ class Project < ApplicationRecord
   belongs_to :user
   has_many :project_updates, dependent: :destroy
   has_one_attached :cover_photo
+  strip_image_metadata :cover_photo
 
   accepts_nested_attributes_for :project_updates, allow_destroy: true
 

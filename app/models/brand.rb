@@ -19,6 +19,7 @@ class Brand < ApplicationRecord
 
   ## ATTRIBUTES
   has_one_attached :logo
+  strip_image_metadata :logo
 
   ## ASSOCIATIONS
   has_many :product_lines, dependent: :destroy

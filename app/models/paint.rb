@@ -42,6 +42,7 @@ class Paint < ApplicationRecord
 
   ## ATTRIBUTES
   has_one_attached :image
+  strip_image_metadata :image
 
   ## ASSOCIATIONS
   belongs_to :product_line
